@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gezegenlerin Ritmi – Veriden Sese Örnek</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Gezegenlerin Ritmi</h1>
+  <p class="lead">Her gezegen Güneş'in etrafında bir tur attığında bir "tık" sesi çıkarır. Sık tıklayan gezegen hızlı döner. Güneş'e yakın gezegenin sesi ince, uzak gezegeninki kalındır. <strong>Kulaklık takın.</strong></p>
+  <p class="note">Bu sayfa "veriden ses nasıl üretilir" mantığını göstermek için hazırlanmış bir öğretim örneğidir. Projenin asıl kodu öğrenci tarafından yazılmalıdır.</p>
+
+  <section aria-labelledby="h-ayar">
+    <h2 id="h-ayar">Ayarlar</h2>
+    <div class="row">
+      <label for="olcek">Zaman ölçeği: 1 Dünya yılı = <output id="olcekDeger" for="olcek">1,00</output> saniye</label>
+      <input type="range" id="olcek" min="0.05" max="2" step="0.05" value="1" aria-describedby="olcekAciklama">
+      <label><input type="checkbox" id="konusma" checked> Sesli yönlendirme (Türkçe)</label>
+    </div>
+    <div class="row" role="radiogroup" aria-label="Ses türü" style="margin-top:10px">
+      <span>Ses türü:</span>
+      <label><input type="radio" name="sesTuru" value="calgi" checked> Çalgı kayıtları</label>
+      <label><input type="radio" name="sesTuru" value="yapay"> Yapay ses</label>
+    </div>
+    <p id="olcekAciklama" class="note">Ölçeği küçültürseniz dış gezegenler de duyulabilir hâle gelir. Ekran okuyucu kullanıyorsanız sesli yönlendirmeyi kapatın; mesajlar ekran okuyucuya ayrıca iletilir.</p>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="h-gez">
+      <h2 id="h-gez">Gezegenler</h2>
+      <p class="note">Klavye: 1–8 tuşları gezegeni açar/kapatır. G tuşu Güneş'in sesini çalar. Esc tüm sesleri durdurur.</p>
+      <div id="gezegenler" class="grid" role="group" aria-label="Gezegen düğmeleri"></div>
+      <div class="row">
+        <button id="gunes" type="button">Güneş'i dinle (G)</button>
+        <button id="hepsi" type="button">Hepsini birlikte çal</button>
+        <button id="durdur" type="button">Hepsini durdur (Esc)</button>
+      </div>
+      <p id="durumGorsel" aria-hidden="true"></p>
+    </section>
+
+    <section aria-labelledby="h-gorsel">
+      <h2 id="h-gorsel">Gören öğrenciler için</h2>
+      <canvas id="yorunge" width="840" height="840" aria-hidden="true"></canvas>
+      <p class="note">Gezegen her tepeye ulaştığında tık sesi çalar. Yörüngeler ölçekli değildir.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-test">
+    <h2 id="h-test">Kulak testi</h2>
+    <p>İki gezegen aynı anda çalar: biri sol kulakta, biri sağ kulakta. Hangisi daha hızlı dönüyor?</p>
+    <div class="row">
+      <button id="testBasla" type="button">Yeni soru (T)</button>
+      <button id="solBtn" type="button">Sol daha hızlı (←)</button>
+      <button id="sagBtn" type="button">Sağ daha hızlı (→)</button>
+    </div>
+    <p id="soruMetni" aria-hidden="true"></p>
+    <p id="skor" class="note">Henüz soru çözülmedi.</p>
+  </section>
+
+  <section aria-labelledby="h-nasil">
+    <h2 id="h-nasil">Veriden sese: nasıl çalışıyor?</h2>
+    <ol>
+      <li><strong>Veri:</strong> Her gezegenin yörünge süresi (T, Dünya yılı) ve Güneş'e ortalama uzaklığı (a, astronomik birim).</li>
+      <li><strong>Zaman kuralı:</strong> Tık aralığı = T × ölçek. Ölçek 1 ise Mars'ın tıkları 1,88 saniyede bir gelir.</li>
+      <li><strong>Perde kuralı:</strong> Frekans = 880 ÷ √a Hz. Yakın gezegen ince, uzak gezegen kalın ses verir. Bu bir tasarım seçimidir; öğrenci farklı kurallar deneyip gerekçelendirebilir.</li>
+      <li><strong>Ses:</strong> "Yapay ses" seçeneğinde tarayıcının ses motoru her tık için 0,12 saniyelik kısa bir ses üretir. "Çalgı kayıtları" seçeneğinde her gezegen için müzik öğretmeninin kaydettiği nota çalar. Kayıtlardaki perdeler yaklaşık 367 ÷ √a Hz'dir; yani aynı kuralın 2,4'te biri (bir oktavdan biraz daha pes). Her iki seçenekte de sesin ne zaman çalacağına veri karar verir. Dünya'nın kaydı henüz olmadığı için çalgı seçeneğinde Dünya yapay sesle çalar.</li>
+      <li><strong>Fizik kontrolü:</strong> Kepler'in 3. yasasına göre T² ÷ a³ değeri her gezegen için yaklaşık 1 olmalıdır. Tablonun son sütunu bunu gösteriyor.</li>
+    </ol>
+    <table aria-label="Gezegen verileri ve sese dönüşüm değerleri">
+      <thead>
+        <tr><th scope="col">Gezegen</th><th scope="col">T (Dünya yılı)</th><th scope="col">a (AU)</th><th scope="col">Tık aralığı (s)</th><th scope="col">Frekans (Hz)</th><th scope="col">T² ÷ a³</th></tr>
+      </thead>
+      <tbody id="tablo"></tbody>
+    </table>
+    <p class="note">Yörünge süreleri: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html">NASA Gezegen Bilgi Tablosu (Dünya'ya oranla)</a>. Uzaklıklar yaklaşık yarı büyük eksen değerleridir.</p>
+
+    <h2 style="margin-top:18px">Çekirdek kod (en sade hâli)</h2>
+<pre><code><span class="c">// 1) VERİ: yörünge süresi (Dünya yılı) ve uzaklık (AU)</span>
+const mars = { T: 1.88, a: 1.524 };
+
+<span class="c">// 2) KURAL: zamanı ölçekle, uzaklığı ses perdesine çevir</span>
+const olcek = 1;                          <span class="c">// 1 Dünya yılı = 1 saniye</span>
+const aralik = mars.T * olcek;            <span class="c">// 1,88 saniyede bir tık</span>
+const frekans = 880 / Math.sqrt(mars.a);  <span class="c">// yakın gezegen = ince ses</span>
+
+<span class="c">// 3) SES: tarayıcının ses motoruyla kısa bir "tık" üret</span>
+const ses = new AudioContext();
+function tik(zaman) {
+  const osc = ses.createOscillator();     <span class="c">// ses kaynağı</span>
+  const kazanc = ses.createGain();        <span class="c">// ses yüksekliği</span>
+  osc.frequency.value = frekans;
+  kazanc.gain.setValueAtTime(0.5, zaman);
+  kazanc.gain.exponentialRampToValueAtTime(0.001, zaman + 0.12);
+  osc.connect(kazanc).connect(ses.destination);
+  osc.start(zaman);
+  osc.stop(zaman + 0.13);
+}
+
+<span class="c">// 4) TEKRAR: her turda bir tık (10 tur)</span>
+for (let n = 0; n &lt; 10; n++) tik(ses.currentTime + n * aralik);</code></pre>
+  </section>
+
+  <div id="durum" class="sr-only" aria-live="polite"></div>
+</main>
+
+<script src="js/veri.js"></script>
+<script src="js/calgi-sesleri.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
