@@ -31,10 +31,10 @@ Yönergeler tarayıcının Türkçe seslendirme özelliğiyle okunur. Ekran okuy
 
 Ayarlar bölümünden iki ses türü seçilebilir:
 
-- **Çalgı kayıtları** (varsayılan): Her gezegen için bir müzik öğretmeninin kaydettiği nota çalar. Kayıtlardaki perdeler yaklaşık 367 ÷ √a Hz'dir; yani yukarıdaki kuralın 2,4'te biri. Dünya'nın kaydı henüz olmadığı için bu seçenekte Dünya, aynı orana göre üretilen yapay sesle çalar.
+- **Çalgı kayıtları** (varsayılan): Her gezegen için proje öğrencisinin piyanoyla kaydettiği nota çalar. Kayıtlardaki perdeler yaklaşık 367 ÷ √a Hz'dir; yani yukarıdaki kuralın 2,4'te biri.
 - **Yapay ses**: Sesler, tarayıcının ses motoruyla (Web Audio API) kod içinde üretilir.
 
-Her iki seçenekte de sesin ne zaman çalacağına veri karar verir. Güneş sesi de müzik öğretmeni tarafından kaydedilmiştir.
+Her iki seçenekte de sesin ne zaman çalacağına veri karar verir. Güneş sesi de proje öğrencisi tarafından piyanoyla kaydedilmiştir.
 
 Uzayda ses yayılmaz; bu uygulamadaki sesler uzaydan alınmış kayıtlar değil, gök cisimlerine ait sayısal verilerin sese dönüştürülmüş hâlidir.
 
@@ -48,7 +48,7 @@ gokyuzunu-dinle/
 ├── js/app.js         Ses üretimi, klavye kontrolleri, kulak testi
 ├── js/calgi-sesleri.js  Çalgı notaları (sayfaya gömülü MP3 verisi)
 ├── sounds/notalar/   Sitede kullanılan tek nota örnekleri
-├── sounds/kayitlar/  Müzik öğretmeninin 4 saniyelik kayıtları (ses düzeyi dengelenmiş)
+├── sounds/kayitlar/  Proje öğrencisinin 4 saniyelik piyano kayıtları (ses düzeyi dengelenmiş)
 ├── sounds/           Güneş sesi ve lisans bilgisi
 ├── LICENSE           Kaynak kod lisansı (MIT)
 └── README.md
